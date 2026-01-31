@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catch Me If You Can! 💖</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Comic Sans MS', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #ffdde1 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        h1 {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            color: #ff1493;
+            text-align: center;
+            margin-bottom: 2rem;
+            text-shadow: 3px 3px 6px rgba(255, 105, 180, 0.3);
+            animation: bounce 2s ease-in-out infinite;
+            padding: 0 1rem;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .game-container {
+            position: relative;
+            width: 90%;
+            max-width: 600px;
+            height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        #runaway-btn {
+            position: absolute;
+            padding: 15px 40px;
+            font-size: clamp(1rem, 3vw, 1.3rem);
+            font-weight: bold;
+            color: white;
+            background: linear-gradient(45deg, #ff6b9d, #c06c84);
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(255, 107, 157, 0.4);
+            transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            z-index: 10;
+        }
+
+        #runaway-btn:hover {
+            transform: scale(1.1);
+        }
+
+        #runaway-btn.caught {
+            animation: celebrate 0.6s ease-in-out;
+        }
+
+        @keyframes celebrate {
+            0%, 100% { transform: rotate(0deg) scale(1); }
+            25% { transform: rotate(-10deg) scale(1.2); }
+            75% { transform: rotate(10deg) scale(1.2); }
+        }
+
+        .message-box {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(255, 105, 180, 0.5);
+            text-align: center;
+            max-width: 90%;
+            width: 400px;
+            z-index: 100;
+            transition: transform 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        .message-box.show {
+            transform: translate(-50%, -50%) scale(1);
+        }
+
+        .message-box h2 {
+            color: #ff1493;
+            margin-bottom: 1rem;
+            font-size: clamp(1.3rem, 4vw, 1.8rem);
+        }
+
+        .message-box p {
+            color: #666;
+            font-size: clamp(1rem, 3vw, 1.2rem);
+            line-height: 1.6;
+        }
+
+        .message-box button {
+            margin-top: 1.5rem;
+            padding: 10px 30px;
+            background: linear-gradient(45deg, #ff6b9d, #c06c84);
+            color: white;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: bold;
+            box-shadow: 0 4px 15px rgba(255, 107, 157, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .message-box button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 107, 157, 0.6);
+        }
+
+        .heart {
+            position: absolute;
+            font-size: clamp(1.5rem, 4vw, 2rem);
+            animation: float-up 4s ease-in infinite;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        @keyframes float-up {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .instruction {
+            position: fixed;
+            bottom: 2rem;
+            text-align: center;
+            color: #ff1493;
+            font-size: clamp(0.9rem, 2.5vw, 1.1rem);
+            text-shadow: 2px 2px 4px rgba(255, 255, 255, 0.8);
+            animation: pulse 2s ease-in-out infinite;
+            padding: 0 1rem;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.7; }
+            50% { opacity: 1; }
+        }
+
+        @media (max-width: 480px) {
+            .game-container {
+                height: 300px;
+            }
+
+            #runaway-btn {
+                padding: 12px 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <h1>🌟 Try to Click Me! 🌟</h1>
+    
+    <div class="game-container">
+        <button id="runaway-btn">Click for Surprise! 💝</button>
+    </div>
+
+    <div class="message-box" id="messageBox">
+        <h2>🎉 You Caught Me! 🎉</h2>
+        <p id="compliment"></p>
+        <button onclick="closeMessage()">Try Again! 💖</button>
+    </div>
+
+    <div class="instruction">
+        💡 Hover over the button to play!
+    </div>
+
+    <script>
+        const button = document.getElementById('runaway-btn');
+        const messageBox = document.getElementById('messageBox');
+        const complimentText = document.getElementById('compliment');
+        const gameContainer = document.querySelector('.game-container');
+
+        // Funny compliments for a girl best friend
+        const compliments = [
+            "You're like a human version of a unicorn - magical, rare, and absolutely fabulous! 🦄✨",
+            "Your laugh is so contagious, I'm pretty sure it should come with a warning label! 😂💕",
+            "You're proof that pizza isn't the only perfect thing in this world! 🍕👑",
+            "If sass was a superpower, you'd be the Avengers' most valuable player! 💪✨",
+            "You're the kind of person who could make wearing a potato sack look like high fashion! 👗🥔",
+            "Your smile is brighter than my phone screen at 3 AM! 📱😄",
+            "You're the human equivalent of a perfect selfie - absolutely stunning from every angle! 📸💖",
+            "If being awesome was a crime, you'd be serving a life sentence! 🚔⭐",
+            "You're the friend who makes vegetables jealous because you're such a snack! 🥕😎",
+            "Your vibe is immaculate - like a perfectly brewed cup of coffee mixed with pure sunshine! ☕☀️",
+            "You're basically a walking, talking mood booster! The human version of puppies and rainbows! 🌈🐶",
+            "If coolness was currency, you'd be richer than Elon Musk! 💰🚀"
+        ];
+
+        let attempts = 0;
+        const maxAttempts = 20; // Button gets easier to catch after many attempts
+        let lastMoveTime = 0;
+
+        // Random position for button
+        function moveButton() {
+            if (attempts >= maxAttempts) return; // Make it easier after attempts
+            
+            // Throttle movement to prevent too rapid jumping
+            const now = Date.now();
+            if (now - lastMoveTime < 200) return;
+            lastMoveTime = now;
+            
+            const container = gameContainer.getBoundingClientRect();
+            const btnRect = button.getBoundingClientRect();
+            
+            // Calculate safe boundaries
+            const maxX = container.width - btnRect.width - 20;
+            const maxY = container.height - btnRect.height - 20;
+            
+            const randomX = Math.random() * maxX;
+            const randomY = Math.random() * maxY;
+            
+            button.style.left = randomX + 'px';
+            button.style.top = randomY + 'px';
+            
+            attempts++;
+        }
+
+        // Button runs away on hover and when mouse gets close
+        button.addEventListener('mouseenter', moveButton);
+        
+        // Make button run away when mouse gets near (desktop only)
+        document.addEventListener('mousemove', (e) => {
+            if (attempts >= maxAttempts) return;
+            
+            const btnRect = button.getBoundingClientRect();
+            const btnCenterX = btnRect.left + btnRect.width / 2;
+            const btnCenterY = btnRect.top + btnRect.height / 2;
+            
+            const distance = Math.sqrt(
+                Math.pow(e.clientX - btnCenterX, 2) + 
+                Math.pow(e.clientY - btnCenterY, 2)
+            );
+            
+            // Run away when mouse is within 150px (larger detection zone)
+            if (distance < 150 && distance > 0) {
+                moveButton();
+            }
+        });
+        
+        // Touch support for mobile
+        button.addEventListener('touchstart', (e) => {
+            if (attempts < maxAttempts) {
+                e.preventDefault();
+                moveButton();
+            }
+        });
+
+        // When button is clicked
+        button.addEventListener('click', () => {
+            button.classList.add('caught');
+            
+            // Show random compliment
+            const randomCompliment = compliments[Math.floor(Math.random() * compliments.length)];
+            complimentText.textContent = randomCompliment;
+            
+            // Show message box
+            setTimeout(() => {
+                messageBox.classList.add('show');
+                createHearts();
+            }, 300);
+        });
+
+        // Close message and reset game
+        function closeMessage() {
+            messageBox.classList.remove('show');
+            button.classList.remove('caught');
+            attempts = 0;
+            
+            // Reset button position
+            button.style.left = '50%';
+            button.style.top = '50%';
+            button.style.transform = 'translate(-50%, -50%)';
+        }
+
+        // Create floating hearts
+        function createHearts() {
+            const heartSymbols = ['💖', '💕', '💗', '💓', '💝', '💞', '💘'];
+            
+            for (let i = 0; i < 20; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.className = 'heart';
+                    heart.textContent = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+                    heart.style.left = Math.random() * 100 + '%';
+                    heart.style.animationDelay = Math.random() * 2 + 's';
+                    document.body.appendChild(heart);
+                    
+                    // Remove heart after animation
+                    setTimeout(() => heart.remove(), 4000);
+                }, i * 200);
+            }
+        }
+
+        // Create ambient floating hearts
+        function createAmbientHearts() {
+            setInterval(() => {
+                const heart = document.createElement('div');
+                heart.className = 'heart';
+                heart.textContent = ['💖', '💕', '✨'][Math.floor(Math.random() * 3)];
+                heart.style.left = Math.random() * 100 + '%';
+                document.body.appendChild(heart);
+                
+                setTimeout(() => heart.remove(), 4000);
+            }, 2000);
+        }
+
+        // Initialize button position
+        button.style.transform = 'translate(-50%, -50%)';
+        
+        // Start ambient hearts
+        createAmbientHearts();
+    </script>
+</body>
+</html>
